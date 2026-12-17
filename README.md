@@ -96,8 +96,9 @@ returns to the previous one.
 
 ## Licenses
 
+This repo is released under **GPL-3.0** (`LICENSE`), since it includes and modifies GPL-3.0 code.
 HAP-ESPHome is GPL-3.0 (`HAP-ESPHome/components/homekit_base/LICENSE`). esp-homekit-sdk is
 Espressif's SDK as forked by rednblkx; see `esp-homekit-sdk/README.upstream.md`. The plug YAML
-comes from [athom-tech/esp32-configs](https://github.com/athom-tech/esp32-configs). This repo is
-for personal, non-commercial use: HomeKit accessories made without Apple's MFi program are for
-personal use only.
+comes from [athom-tech/esp32-configs](https://github.com/athom-tech/esp32-configs). Espressif's open HomeKit SDK is for
+non-commercial use; commercial HomeKit products need Apple's MFi program and Espressif's MFi SDK.
+This is a personal hobby project, not affiliated with Athom, Espressif or Apple.
