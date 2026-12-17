@@ -1,5 +1,5 @@
 .esphome/
-.venv/
+.venv
 secrets.yaml
 *.bin
 *.log
