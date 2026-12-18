@@ -32,6 +32,8 @@ Tested 2026-12-17: ESPHome 2026.12.1, ESP-IDF 6.1.1, IoTorero PG03V5 (US), iOS H
 | Button | Short press toggles the outlet. Holding it 4 s does a factory reset. |
 | Web page | `http://<plug-ip>/` shows voltage, current, power, energy and settings, and has an OTA upload. |
 | Home Assistant | The native API is still enabled, so you can add the plug to HA later if you want. |
+| No reboot loop | `api: reboot_timeout: 0s`, so the plug doesn't restart (and flick the relay) every 15 min when no Home Assistant is connected. |
+| Wi-Fi | `power_save_mode: none`: the plug is mains powered, so the radio stays awake and HomeKit responds immediately. |
 | Removed | Athom's cloud "Firmware Update" (it would overwrite HomeKit) and Improv BLE onboarding (to save space). |
 
 ## Setup (once per Mac)
@@ -108,6 +110,9 @@ returns to the previous one.
   It's on <https://athom-tech.github.io/esp32-configs/>.
 - Upgrading ESPHome or the IDF version can bring new build breaks. Pin `requirements.txt` and test
   on one plug first.
+- **Relay flicks off/on every ~15 min?** That's ESPHome's default `api: reboot_timeout` restarting a
+  plug that no Home Assistant connects to. This repo sets it to `0s`. Plugs flashed before that
+  fix: rerun `./flash-plug.sh <ip> <code>`.
 - The Home app can't show power or energy for outlets. Use the web page or Home Assistant for that.
 
 ## Licenses
