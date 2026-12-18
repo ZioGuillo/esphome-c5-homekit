@@ -101,7 +101,9 @@ preferences:
 
 api:
   id: api_component
-  # reboot_timeout: 0s
+  # HomeKit-only setup: no Home Assistant connects to the API, so the default
+  # 15 min reboot_timeout would restart the plug (and flick the relay) every 15 min.
+  reboot_timeout: 0s
 
 ota:
   - platform: esphome
@@ -128,6 +130,8 @@ network:
 
 wifi:
   id: wifi_component
+  # Mains powered: keep the radio awake so HomeKit stays responsive.
+  power_save_mode: none
   # This spawns an AP with the device name and mac address with no password.
   ap: {}
   # Allow rapid re-connection to previously connect WiFi SSID, skipping scan of all SSID
