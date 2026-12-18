@@ -53,7 +53,7 @@ The first build downloads ESP-IDF 6.1.1, which takes several minutes. Later buil
 
 ```bash
 ./flash-plug.sh 192.168.1.88              # generates a random HomeKit code and prints it
-./flash-plug.sh 192.168.1.88 482-19-736   # or choose the code yourself
+./flash-plug.sh 192.168.1.88 4821-9736    # or choose the 8-digit code yourself
 ```
 
 The script prints the pairing code and logs it to `pairing-codes.local.txt`, which git ignores.
@@ -61,13 +61,17 @@ The script prints the pairing code and logs it to `pairing-codes.local.txt`, whi
 4. Pair it: **Home app → + → Add Accessory → More options… → "Athom Plug V5" → enter the code →
    Add Anyway**.
 
+**About the code format:** a HomeKit code is 8 digits. The Home app shows it as `XXXX-XXXX`
+(e.g. `4821-9736`), while the firmware stores the same digits as `XXX-XX-XXX` (`482-19-736`).
+`flash-plug.sh` accepts either form, or just the 8 digits, and prints both.
+
 The plug keeps its Wi-Fi settings through the flash, because neither firmware hardcodes a network.
-Use a **different code for each plug**. HomeKit refuses `000-00-000` … `999-99-999`, `123-45-678`
-and `876-54-321`.
+Use a **different code for each plug**. HomeKit refuses codes with all the same digit (`0000-0000` … `9999-9999`), `1234-5678`
+and `8765-4321`.
 
 ### Updating a plug already running this firmware
 
-Rerun `./flash-plug.sh <ip> <its existing code>`. The plug stays paired.
+Rerun `./flash-plug.sh <ip> <its existing code>`, in either format. The plug stays paired.
 
 ## Files
 

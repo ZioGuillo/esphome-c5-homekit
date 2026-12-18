@@ -36,7 +36,8 @@ substitutions:
   # Power plug icon selection. Change to reflect the type/country of powr plug in use, this will update the power plug icon shown next to the switch
   power_plug_type: "power-socket-us"  # Options: power-socket-au | power-socket-ch | power-socket-de | power-socket-eu | power-socket-fr | power-socket-it | power-socket-jp | power-socket-uk | power-socket-us |
 
-  # HomeKit pairing code (XXX-XX-XXX). Use a different one per plug.
+  # HomeKit pairing code: 8 digits, written XXX-XX-XXX here (the Home app shows them as XXXX-XXXX).
+  # flash-plug.sh sets this per plug. Use a different code for each plug.
   homekit_setup_code: "159-35-728"
 
 ########################## End of Substitutions #########################
