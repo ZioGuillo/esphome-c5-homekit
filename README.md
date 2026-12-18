@@ -1,14 +1,26 @@
-# ESPHome + native Apple HomeKit on ESP32-C5 (Athom Plug V5)
+# ESPHome + native Apple HomeKit on ESP32-C5 (Athom Plug V5 / IoTorero PG03V5)
 
 Firmware for the **Athom Plug V5** (ESP32-C5, BL0942 power metering) that keeps all of
 Athom's stock ESPHome features and adds **native HomeKit**: the plug pairs straight into the
 Apple Home app. No Home Assistant or Homebridge is needed.
 
+<p align="center">
+  <img src="docs/images/box.jpg" width="200" alt="IoTorero Smart Wi-Fi Plug box, made for ESPHome">
+  &nbsp;
+  <img src="docs/images/front.jpg" width="200" alt="Front of the plug: US outlet, touch button and status LED">
+  &nbsp;
+  <img src="docs/images/back.jpg" width="200" alt="Back label: model PG03V5, ESP32-C5, FCC ID 2A7ZI-PG03">
+</p>
+<p align="center"><sub>Retail box &nbsp;·&nbsp; Front: outlet, button, status LED &nbsp;·&nbsp; Back label: model PG03V5, ESP32-C5</sub></p>
+
+> **Hardware:** sold as the **IoTorero Smart Wi-Fi Plug** (model **PG03V5**, FCC ID 2A7ZI-PG03, US, 16 A)
+> and as the **Athom Plug V5**. Same ESP32-C5 board, and both ship with Athom's ESPHome firmware.
+
 Built on [HAP-ESPHome](https://github.com/rednblkx/HAP-ESPHome) and rednblkx's
 [esp-homekit-sdk](https://github.com/rednblkx/esp-homekit-sdk) fork. Neither supports the
 ESP32-C5 or ESP-IDF 6 upstream, so both are vendored here with patches (see below).
 
-Tested 2026-12-17: ESPHome 2026.12.1, ESP-IDF 6.1.1, Athom Plug V5 (US), iOS Home app.
+Tested 2026-12-17: ESPHome 2026.12.1, ESP-IDF 6.1.1, IoTorero PG03V5 (US), iOS Home app.
 
 ## What you get
 
